@@ -369,6 +369,62 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
 .tester small{width:100%;font-family:var(--f-body);font-size:12px;color:#d9ccff}
 .portrait .avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:2}
 .portrait.has-img>svg{visibility:hidden}
+/* ===== v3 : langue, interactions, fluidité ===== */
+.langsw{display:flex;align-self:center;margin-left:12px;border:2px solid #1e0f33;border-radius:20px;overflow:hidden;background:#2a1760;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+.langsw button{font-family:var(--f-ui);font-weight:700;font-size:11px;letter-spacing:1px;padding:6px 11px;color:#c9b6ff;background:none;border:0;cursor:pointer;transition:background .25s,color .25s}
+.langsw button:hover{color:#fff}
+.langsw button[aria-pressed=true]{background:var(--acid);color:#1e0f33}
+#profil>.fairy{z-index:1}
+.profil-wrap{padding-top:78px}
+.chip{position:relative;z-index:3;font-size:13px;box-shadow:0 0 0 3px rgba(30,15,51,.55),0 0 18px rgba(255,226,122,.35)}
+.room{transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.reader,.painter svg{overflow:visible}
+.deco{cursor:pointer;pointer-events:auto;transition:filter .25s}
+.deco:hover{filter:drop-shadow(0 0 10px rgba(255,226,122,.9))}
+.portrait.deco:hover{filter:none}
+.fairy .bulb{pointer-events:auto;cursor:pointer}
+.fairy .bulb.pop{animation:bulbpop .5s ease-out}
+@keyframes bulbpop{50%{transform:translate(-50%,0) scale(1.7);filter:brightness(1.5)}}
+.book{cursor:pointer;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.book:hover,.book:focus-visible{translate:14px 0;outline:none}
+.book.picked{translate:30px 0;box-shadow:0 0 0 3px #ffe27a,0 0 22px rgba(255,226,122,.8)}
+.read-hint{display:inline-block;margin-top:12px;font-style:normal;font-family:"Permanent Marker";font-size:14px;color:#1e0f33;background:#fff35c;padding:4px 12px;border:2px solid #1e0f33;box-shadow:3px 3px 0 #1e0f33;animation:wiggle 2.8s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+.reader.react{animation:readerHop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes readerHop{40%{translate:0 -10px}}
+.postit{transition:scale .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+.postit:hover{scale:1.035;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.cta{transition:background .25s,transform .25s}
+/* bulle de l'avatar */
+.say{position:fixed;z-index:80;max-width:min(330px,86vw);background:#fffaf0;color:#1e0f33;font-family:var(--f-body);font-weight:600;font-size:14.5px;line-height:1.45;padding:11px 16px;border:3px solid #1e0f33;border-radius:18px;box-shadow:5px 6px 0 #ff7fd1;pointer-events:none;
+  transform:translateY(calc(-100% - 14px)) scale(.85);transform-origin:var(--tx,50%) 100%;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.say.show{opacity:1;transform:translateY(calc(-100% - 14px)) scale(1)}
+.say::after{content:"";position:absolute;left:var(--tx,50%);bottom:-13px;width:18px;height:18px;background:#fffaf0;border-right:3px solid #1e0f33;border-bottom:3px solid #1e0f33;transform:translateX(-50%) rotate(45deg)}
+.say.buddy-mode{left:104px;bottom:34px;top:auto;transform:scale(.85);transform-origin:0 100%}
+.say.buddy-mode.show{transform:scale(1)}
+.say.buddy-mode::after{left:-11px;bottom:14px;transform:rotate(135deg)}
+.buddy{position:fixed;left:18px;bottom:18px;z-index:79;width:76px;height:76px;border-radius:50%;border:3px solid #1e0f33;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#ffe2a8,#ffb0e0 35%,#9c7bff 75%);box-shadow:0 0 0 3px #5ee8dc,0 8px 20px rgba(0,0,0,.35);
+  transform:translateY(150%) rotate(-12deg);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.buddy.on{transform:none}
+.buddy svg{width:100%;height:100%}
+/* chats */
+.cats{cursor:pointer;touch-action:manipulation}
+.cats .iris{transition:transform .14s linear}
+.cats .iris.blink{animation:catblink .45s}
+@keyframes catblink{50%{scale:1 .15}}
+.cats .iris{transform-box:fill-box;transform-origin:center}
+.meow{position:absolute;z-index:6;pointer-events:none;font-family:"Permanent Marker";font-size:20px;color:#1e0f33;background:#fff;border:3px solid #1e0f33;border-radius:16px;padding:3px 12px;white-space:nowrap;box-shadow:3px 4px 0 #1e0f33;animation:meowPop 1.25s ease-out forwards}
+@keyframes meowPop{0%{opacity:0;transform:translate(-50%,-60%) scale(.4)}20%{opacity:1;transform:translate(-50%,-105%) scale(1.12)}75%{opacity:1;transform:translate(-50%,-120%) scale(1)}100%{opacity:0;transform:translate(-50%,-170%) scale(.95)}}
+.heart{position:absolute;z-index:6;pointer-events:none;color:#ff4fa6;font-size:18px;text-shadow:0 0 0 #1e0f33,1px 1px 0 #1e0f33;animation:heartUp 1.3s ease-out both}
+@keyframes heartUp{from{opacity:0;transform:translate(-50%,0) scale(.5)}20%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-90px) scale(1.2)}}
+/* carte d'identité + transitions de page */
+.idcard-in{transition:transform .4s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.page.active>.profil-wrap,.page.active>.shelf,.page.active>.cats-panel{animation:pageIn .65s cubic-bezier(.2,.8,.2,1) both}
+.page.active>.cats-panel{animation-delay:.12s}
+.tester button{cursor:pointer;transition:background .2s,transform .2s}.tester button:hover{transform:translateY(-2px)}.tester button.ok{background:#a8ff7a}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 @media (max-width:900px){
   body{overflow:auto}
   .tab{padding:10px 10px;font-size:10px;letter-spacing:.5px}.tab .n{display:none}.brand small{display:none}
@@ -377,12 +433,32 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
   #projets{grid-template-columns:1fr;grid-template-rows:70vh 70vh;overflow-y:auto}
   .spread{grid-template-columns:1fr;height:92vh;overflow-y:auto}
   .leaf.l,.leaf.r{border-radius:8px;overflow:visible}
-  .rings,.cover{display:none}
+  .rings,.spread>.cover{display:none}
   .board{grid-template-columns:1fr}
   .music-grid{grid-template-columns:1fr;inset:9% 6% 6%}
   .cds{grid-template-columns:repeat(5,1fr);gap:8px;order:-1}
   .smallframes,.wall-neon{display:none}
   .frame{width:88vw}
+  .plaque{top:calc(7% + 88vw/1.36 + 12px)}
+  .langsw{margin-left:4px}.langsw button{padding:5px 7px;font-size:10px}
+  .profil-wrap{padding:64px 16px 120px;gap:28px}
+  .say{max-width:min(300px,80vw);font-size:13.5px}
+  .say.buddy-mode{left:84px;right:12px;bottom:22px}
+  .buddy{width:60px;height:60px;left:12px;bottom:14px}
+  .read-hint{font-size:12px}
+}
+@media (max-width:560px){
+  .brand{display:none}
+  .tabs{justify-content:space-between}
+  .tab{padding:9px 7px;font-size:9.5px;letter-spacing:.3px}
+  .bigname{font-size:clamp(54px,17vw,90px)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .id-fields{grid-template-columns:1fr}
+  .cd .lbl,.music-note{display:none}
+  .plant{width:58px!important;top:96px!important}
+  .lecture-sign{top:62px;width:92%}
+  .lecture-sign .neon{font-size:26px}
+  .prop{scale:.7;transform-origin:left bottom}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -435,11 +511,11 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <path d="M75 109.6 C77.5 110.7 81 110.9 84.5 109.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
       <circle cx="86" cy="108" r=".8" fill="#fff" opacity=".85"/><path d="M76.5 104.2 q2 -.6 3 .2" stroke="#ffb3c4" stroke-width=".8" fill="none" opacity=".8"/>
       <ellipse cx="80" cy="116" rx="3.5" ry="1.2" fill="#f3b98d" opacity=".35"/>
+      <g class="bun"><ellipse cx="80" cy="13" rx="17" ry="13" fill="url(#gHair)" stroke="#1e0f33" stroke-width="2.2"/><path d="M66 12 C70 3 90 3 94 12 M67 17 C73 9 87 9 93 17 M71 7 C77 13 85 13 90 7" fill="none" stroke="#6b3f58" stroke-width="1" opacity=".85"/><path d="M70 7 C74 3 80 2 85 3" stroke="#e2c6ff" stroke-width="2.2" opacity=".55" fill="none" stroke-linecap="round"/></g>
       <path d="M47 82 C41 42 62 21 80 21 C98 21 119 42 113 82 C110 68 104 60 98 57 C92 52 86 52 80 55 C74 52 68 52 62 57 C56 60 50 68 47 82Z" fill="url(#gHair)" stroke="#1e0f33" stroke-width="2.2" stroke-linejoin="round"/>
-      <g fill="none" stroke="#6b4256" stroke-width="1.3" opacity=".85" stroke-dasharray="2.2 2.4">
-        <path d="M80 24 C70 30 58 44 50 70"/><path d="M80 24 C74 34 66 46 59 59"/><path d="M80 24 C86 34 94 46 101 59"/><path d="M80 24 C90 30 102 44 110 70"/><path d="M80 24 C77 36 75 44 72 53"/><path d="M80 24 C83 36 85 44 88 53"/>
-      </g>
-      <path d="M80 22.5 L80 54" stroke="#120610" stroke-width="1.3"/>
+      <g fill="none" stroke="#6b3f58" stroke-width="1" opacity=".75" stroke-linecap="round"><path d="M50 74 C52 50 64 32 80 24"/><path d="M58 60 C64 44 72 32 80 24"/><path d="M110 74 C108 50 96 32 80 24"/><path d="M102 60 C96 44 88 32 80 24"/><path d="M68 55 C71 42 76 31 80 24"/><path d="M92 55 C89 42 84 31 80 24"/></g>
+      <path d="M60 42 C68 31 80 27 93 30" fill="none" stroke="#e2c6ff" stroke-width="3.2" opacity=".5" stroke-linecap="round"/><path d="M104 46 C108 54 110 62 111 70" fill="none" stroke="#e2c6ff" stroke-width="1.8" opacity=".35" stroke-linecap="round"/>
+      <ellipse cx="80" cy="23.5" rx="12" ry="4" fill="#ff7fd1" stroke="#1e0f33" stroke-width="1.6"/><path d="M71 22.5 q9 -3 18 0" stroke="#ffd0ec" stroke-width="1.2" fill="none"/>
       <path d="M61 57.5 q1.6 -3 3.6 -1.4 M65 55.6 q1.6 -3 3.6 -1.4 M91.4 54.2 q2 -1.6 3.6 1.4 M95.4 56.1 q2 -1.6 3.6 1.4" fill="none" stroke="#160a0e" stroke-width=".9" stroke-linecap="round"/>
       <path d="M102 30 C111 38 116 54 116 70" fill="none" stroke="#c9a8ff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
       <g class="braids-front"></g>
@@ -474,11 +550,11 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <path d="M75 109.6 C77.5 110.7 81 110.9 84.5 109.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
       <circle cx="86" cy="108" r=".8" fill="#fff" opacity=".85"/><path d="M76.5 104.2 q2 -.6 3 .2" stroke="#ffb3c4" stroke-width=".8" fill="none" opacity=".8"/>
       <ellipse cx="80" cy="116" rx="3.5" ry="1.2" fill="#f3b98d" opacity=".35"/>
+      <g class="bun"><ellipse cx="80" cy="13" rx="17" ry="13" fill="url(#gHair)" stroke="#1e0f33" stroke-width="2.2"/><path d="M66 12 C70 3 90 3 94 12 M67 17 C73 9 87 9 93 17 M71 7 C77 13 85 13 90 7" fill="none" stroke="#6b3f58" stroke-width="1" opacity=".85"/><path d="M70 7 C74 3 80 2 85 3" stroke="#e2c6ff" stroke-width="2.2" opacity=".55" fill="none" stroke-linecap="round"/></g>
       <path d="M47 82 C41 42 62 21 80 21 C98 21 119 42 113 82 C110 68 104 60 98 57 C92 52 86 52 80 55 C74 52 68 52 62 57 C56 60 50 68 47 82Z" fill="url(#gHair)" stroke="#1e0f33" stroke-width="2.2" stroke-linejoin="round"/>
-      <g fill="none" stroke="#6b4256" stroke-width="1.3" opacity=".85" stroke-dasharray="2.2 2.4">
-        <path d="M80 24 C70 30 58 44 50 70"/><path d="M80 24 C74 34 66 46 59 59"/><path d="M80 24 C86 34 94 46 101 59"/><path d="M80 24 C90 30 102 44 110 70"/><path d="M80 24 C77 36 75 44 72 53"/><path d="M80 24 C83 36 85 44 88 53"/>
-      </g>
-      <path d="M80 22.5 L80 54" stroke="#120610" stroke-width="1.3"/>
+      <g fill="none" stroke="#6b3f58" stroke-width="1" opacity=".75" stroke-linecap="round"><path d="M50 74 C52 50 64 32 80 24"/><path d="M58 60 C64 44 72 32 80 24"/><path d="M110 74 C108 50 96 32 80 24"/><path d="M102 60 C96 44 88 32 80 24"/><path d="M68 55 C71 42 76 31 80 24"/><path d="M92 55 C89 42 84 31 80 24"/></g>
+      <path d="M60 42 C68 31 80 27 93 30" fill="none" stroke="#e2c6ff" stroke-width="3.2" opacity=".5" stroke-linecap="round"/><path d="M104 46 C108 54 110 62 111 70" fill="none" stroke="#e2c6ff" stroke-width="1.8" opacity=".35" stroke-linecap="round"/>
+      <ellipse cx="80" cy="23.5" rx="12" ry="4" fill="#ff7fd1" stroke="#1e0f33" stroke-width="1.6"/><path d="M71 22.5 q9 -3 18 0" stroke="#ffd0ec" stroke-width="1.2" fill="none"/>
       <path d="M61 57.5 q1.6 -3 3.6 -1.4 M65 55.6 q1.6 -3 3.6 -1.4 M91.4 54.2 q2 -1.6 3.6 1.4 M95.4 56.1 q2 -1.6 3.6 1.4" fill="none" stroke="#160a0e" stroke-width=".9" stroke-linecap="round"/>
       <path d="M102 30 C111 38 116 54 116 70" fill="none" stroke="#c9a8ff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
       <g class="braids-front"></g>
@@ -508,9 +584,10 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
 
 <nav class="tabs" role="tablist" aria-label="Sections du portfolio">
   <div class="brand"><i></i>SHEILA SONG <small>// DATA · IA</small></div>
-  <button class="tab" role="tab" aria-selected="true" data-page="profil"><span class="n">01</span>Profil</button>
-  <button class="tab" role="tab" aria-selected="false" data-page="projets"><span class="n">02</span>Projets</button>
-  <button class="tab" role="tab" aria-selected="false" data-page="interets"><span class="n">03</span>Centres d'intérêt</button>
+  <button class="tab" role="tab" aria-selected="true" data-page="profil"><span class="n">01</span><span data-i18n="tab1">Profil</span></button>
+  <button class="tab" role="tab" aria-selected="false" data-page="projets"><span class="n">02</span><span data-i18n="tab2">Projets</span></button>
+  <button class="tab" role="tab" aria-selected="false" data-page="interets"><span class="n">03</span><span data-i18n="tab3">Centres d'intérêt</span></button>
+  <div class="langsw" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
 </nav>
 
 <main>
@@ -623,7 +700,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
 
   <div class="profil-wrap">
     <div>
-      <span class="chip">Profil_00 · Paris · disponible mai 2027</span>
+      <span class="chip" data-i18n="chip">Paris · Disponible à partir de mai 2027</span>
       <h1 class="bigname" id="bigname" aria-label="Sheila Song">
         <span style="animation-delay:.05s">S</span><span style="animation-delay:.1s">H</span><span style="animation-delay:.15s">E</span><span style="animation-delay:.2s">I</span><span style="animation-delay:.25s">L</span><span style="animation-delay:.3s">A</span><br>
         <span class="o" style="animation-delay:.4s">S</span><span class="o" style="animation-delay:.45s">O</span><span class="o" style="animation-delay:.5s">N</span><span class="o" style="animation-delay:.55s">G</span>
@@ -632,41 +709,41 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
 
       <div class="hud-grid">
         <div class="hud wide" style="--d:.8s">
-          <h3>// Présentation <em>01</em></h3>
-          <p>Étudiante en <span class="hl">2ᵉ année du Programme Grande École IA &amp; Data Science</span> à aivancity. J'aborde chaque projet avec un esprit d'analyse rigoureux et je conçois des <span class="hm">solutions d'IA responsables</span>, attentives à l'usage éthique des données.</p>
+          <h3><span data-i18n="h_about">// Présentation</span> <em>01</em></h3>
+          <p data-i18n="about">Étudiante en <span class="hl">2ᵉ année du Programme Grande École IA &amp; Data Science</span> à aivancity, je me destine au métier de data analyst. J'aime en effet partir des données pour éclairer une décision : je les collecte, je les analyse avec rigueur, puis je les traduis en indicateurs clairs. Je m'intéresse plus particulièrement à l'IA appliquée à la tech, à la medtech et à la finance quantitative, et je veille à concevoir des <span class="hm">solutions responsables</span>, respectueuses d'un usage éthique des données.</p>
         </div>
         <div class="hud" style="--d:1s">
-          <h3>// Formation <em>02</em></h3>
-          <div class="timeline">
+          <h3><span data-i18n="h_edu">// Formation</span> <em>02</em></h3>
+          <div class="timeline" data-i18n="edu">
             <div><small>2025 → AUJ.</small><b>PGE — IA &amp; Data Science</b><br>aivancity, Paris</div>
-            <div><small>2026</small><b>Clinique de l'IA</b><br>projets réels en entreprise</div>
-            <div><small>LANGUES</small>FR natif · <span class="hc">EN C1</span> · mandarin A2</div>
+            <div><small>2026</small><b>Clinique de l'IA</b><br>Projets menés pour des entreprises partenaires</div>
+            <div><small>LANGUES</small>Français (natif) · <span class="hc">anglais C1</span> · mandarin A2</div>
           </div>
         </div>
         <div class="hud" style="--d:1.2s">
-          <h3>// Objectifs <em>03</em></h3>
-          <ul>
-            <li><span class="hl">Stage ≥ 3 mois dès mai 2027</span></li>
-            <li>Data science · ingénierie IA</li>
-            <li>Construire des IA <span class="hm">traçables</span> et utiles, en santé et en finance</li>
+          <h3><span data-i18n="h_goals">// Objectifs</span> <em>03</em></h3>
+          <ul data-i18n="goals">
+            <li><span class="hl">Stage de 3 mois minimum à partir de mai 2027</span></li>
+            <li>Data analyse, data science et ingénierie IA</li>
+            <li>Concevoir des IA <span class="hm">traçables</span> et utiles, notamment en santé et en finance</li>
           </ul>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><b data-count="47">0</b>testeurs</div>
-        <div class="stat"><b data-count="8">0</b>pays</div>
-        <div class="stat"><b data-count="270">0</b>tests auto</div>
-        <div class="stat"><b data-count="6697">0</b>séances S&amp;P</div>
+        <div class="stat"><b data-count="47">0</b><span data-i18n="st1">testeurs</span></div>
+        <div class="stat"><b data-count="8">0</b><span data-i18n="st2">pays</span></div>
+        <div class="stat"><b data-count="270">0</b><span data-i18n="st3">tests automatisés</span></div>
+        <div class="stat"><b data-count="6697">0</b><span data-i18n="st4">séances S&amp;P 500</span></div>
       </div>
-      <button class="cta" data-goto="projets">Ouvrir les classeurs ▸</button>
+      <button class="cta" data-goto="projets" data-i18n="cta">Ouvrir les classeurs ▸</button>
     </div>
 
     <div>
       <div class="idcard">
         <div class="idcard-in">
           <div class="id-top"><span>ID // DATA-RUNNER</span><span>● ONLINE</span></div>
-          <div class="portrait">
+          <div class="portrait deco" data-say="hello" title="">
             <div class="scan"></div>
             <img class="avatar-img" src="avatar.jpg" alt="Illustration de Sheila" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
             <svg viewBox="0 0 300 300" aria-label="Illustration de Sheila">
@@ -685,11 +762,11 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
             </svg>
           </div>
           <div class="id-fields">
-            <div>Nom<b>Sheila Song</b></div>
-            <div>Classe<b>Data Scientist</b></div>
-            <div>Base<b>Paris, FR</b></div>
-            <div>Niveau<b>PGE · 2ᵉ année</b></div>
-            <div class="full">Modules<b>Python · RAG/LLM · FastAPI · React · Docker</b></div>
+            <div data-i18n="f1">Nom<b>Sheila Song</b></div>
+            <div data-i18n="f2">Profil<b>Data Analyst</b></div>
+            <div data-i18n="f3">Base<b>Paris, FR</b></div>
+            <div data-i18n="f4">Niveau<b>PGE · 2ᵉ année</b></div>
+            <div class="full" data-i18n="f5">Domaines<b>IA · Tech · Medtech · Finance quantitative</b></div>
             <div class="full barcode"></div>
           </div>
         </div>
@@ -706,7 +783,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <div class="binder b1" tabindex="0" role="button" data-binder="brainomiet" aria-label="Ouvrir le classeur Brainomiet">
         <div class="btab">CODE_001 //</div>
         <div class="v big">BRAINOMIET_01–09</div>
-        <div class="v small" style="left:96px;top:30px">RAG médical &nbsp; Anatomie 3D &nbsp; Flashcards &nbsp; Sources</div>
+        <div class="v small" style="left:96px;top:30px" data-i18n="cov1">RAG médical &nbsp; Anatomie 3D &nbsp; Flashcards &nbsp; Sources</div>
         <div class="v small" style="left:96px;bottom:70px">Visual studies — 2026</div>
         <span class="open-hint">OUVRIR ▸</span>
       </div>
@@ -716,9 +793,9 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
         <div class="v big" style="left:auto;right:14px;font-size:clamp(34px,5vh,58px)">MARKET SYMPHONY</div>
         <div class="px"></div>
         <div class="glyph"></div>
-        <div class="mono" style="left:62px;top:372px;transform:translateY(-100%)">LOG 00:47<br>4 RÉGIMES<br>DÉTECTÉS</div>
+        <div class="mono" style="left:62px;top:372px;transform:translateY(-100%)" data-i18n="cov2">LOG 00:47<br>4 RÉGIMES<br>DÉTECTÉS</div>
         <div class="boxed">02-A</div>
-        <div class="mono" style="left:62px;top:430px">…CALME,<br>…HAUSSIER,<br>…NERVEUX,<br>…PANIQUE.</div>
+        <div class="mono" style="left:62px;top:430px" data-i18n="cov3">…CALME,<br>…HAUSSIER,<br>…NERVEUX,<br>…PANIQUE.</div>
         <div class="img"></div>
         <div class="mono" style="left:62px;bottom:70px">VOID REPLIES</div>
         <span class="open-hint">OUVRIR ▸</span>
@@ -727,7 +804,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
         <div class="btab">CODE_003 //</div>
         <div class="forest"></div>
         <div class="frame-line"></div>
-        <div class="v small" style="left:22px;top:30px;color:#e8b84a;font-size:12px;font-weight:700;letter-spacing:2px">SIGNAL // EXPÉRIENCES</div>
+        <div class="v small" style="left:22px;top:30px;color:#e8b84a;font-size:12px;font-weight:700;letter-spacing:2px" data-i18n="cov4">SIGNAL // EXPÉRIENCES</div>
         <div class="v big" style="left:auto;right:28px;top:40px;color:#e8b84a;font-size:clamp(32px,4.6vh,54px)">AFTER WORK</div>
         <div class="v big" style="left:54px;top:30px;color:#f1ead6;font-size:clamp(30px,4.4vh,50px)">PARCOURS_03</div>
         <div class="al">AL</div>
@@ -794,14 +871,14 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
     <div class="violet-tint"></div>
     <div class="lamp-glow"></div>
     <div class="fairy" data-n="24" data-sag="30"></div>
-    <svg class="plant" style="left:2%;top:40px;width:150px" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
-    <svg class="plant" style="right:2%;top:40px;width:130px;transform:scaleX(-1)" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
-    <span class="scene-label">Intérêt_01 // Lecture</span>
-    <div class="lecture-sign"><div class="neon">MES LECTURES</div><small>THRILLER · CLASSIQUE · ROMANCE</small></div>
+    <svg class="plant deco" data-say="plant" style="left:2%;top:40px;width:150px" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
+    <svg class="plant deco" data-say="plant" style="right:2%;top:40px;width:130px;transform:scaleX(-1)" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
+    <span class="scene-label" data-i18n="sl1">Intérêt_01 // Lecture</span>
+    <div class="lecture-sign"><div class="neon deco" data-say="neon1" data-i18n="signT">MES LECTURES</div><small data-i18n="signS">THRILLER · CLASSIQUE · ROMANCE</small><em class="read-hint" data-i18n="readHint">Clique sur un livre : je te donne mon avis !</em></div>
     <div class="wood-floor"></div>
     <div class="stack-wrap" id="stackWrap">
       <div class="stack" id="stack"></div>
-      <svg class="reader" id="reader" viewBox="0 0 200 200" aria-label="Une fille lit au pied de la pile de livres">
+      <svg class="reader deco" data-say="reader" id="reader" viewBox="0 0 200 200" aria-label="Une fille lit au pied de la pile de livres">
         <ellipse cx="100" cy="196" rx="88" ry="6" fill="#000" opacity=".3"/>
         <!-- legs -->
         <path d="M18 190 Q56 156 100 168 Q144 156 182 190 Q150 200 100 192 Q50 200 18 190Z" fill="url(#gPants)" stroke="#1e0f33" stroke-width="3.5" stroke-linejoin="round"/>
@@ -825,7 +902,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
         <circle cx="57" cy="148" r="7" fill="url(#gSkin)" stroke="#1e0f33" stroke-width="2.5"/><circle cx="143" cy="148" r="7" fill="url(#gSkin)" stroke="#1e0f33" stroke-width="2.5"/>
       </svg>
     </div>
-    <div class="scroll-cue">défiler vers le bas<span></span></div>
+    <div class="scroll-cue"><em style="font-style:normal" data-i18n="scroll">défiler vers le bas</em><span></span></div>
   </div>
 
   <!-- Scene B : musique -->
@@ -833,7 +910,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
     <div class="floorwood"></div>
     <div class="rug"></div>
     <div class="fairy" data-n="20" data-sag="26" style="z-index:7"></div>
-    <span class="scene-label">Intérêt_02 // Musique</span>
+    <span class="scene-label" data-i18n="sl2">Intérêt_02 // Musique</span>
     <div class="music-grid">
       <div class="player" id="player">
         <div class="player-body"></div>
@@ -852,7 +929,7 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <div class="cds" id="cds"></div>
     </div>
     <!-- props -->
-    <svg class="prop" style="left:4%;bottom:5%;width:150px;transform:rotate(-12deg)" viewBox="0 0 150 120" aria-hidden="true">
+    <svg class="prop deco" data-say="pizza" style="left:4%;bottom:5%;width:150px;transform:rotate(-12deg)" viewBox="0 0 150 120" aria-hidden="true">
       <ellipse cx="75" cy="64" rx="70" ry="52" fill="#fff" stroke="#1e0f33" stroke-width="3.5"/>
       <ellipse cx="75" cy="64" rx="56" ry="40" fill="none" stroke="#2c5fd8" stroke-width="6" stroke-dasharray="3 7"/>
       <ellipse cx="75" cy="64" rx="44" ry="30" fill="#e9f0ff"/>
@@ -860,14 +937,14 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <path d="M108 36 L118 94 L104 96Z" fill="#d98b3a" stroke="#1e0f33" stroke-width="3.5" stroke-linejoin="round"/>
       <circle cx="76" cy="58" r="7" fill="#d62f3a" stroke="#1e0f33" stroke-width="2.5"/><circle cx="96" cy="74" r="7" fill="#d62f3a" stroke="#1e0f33" stroke-width="2.5"/><circle cx="62" cy="66" r="3" fill="#3a8a2a"/>
     </svg>
-    <svg class="prop" style="left:19%;bottom:9%;width:46px" viewBox="0 0 46 80" aria-hidden="true">
+    <svg class="prop deco" data-say="soda" style="left:19%;bottom:9%;width:46px" viewBox="0 0 46 80" aria-hidden="true">
       <rect x="4" y="8" width="38" height="68" rx="8" fill="#fff" stroke="#1e0f33" stroke-width="3.5"/>
       <rect x="4" y="26" width="38" height="28" fill="#ff7fd1" stroke="#1e0f33" stroke-width="3"/>
       <text x="23" y="45" text-anchor="middle" font-family="Permanent Marker" font-size="11" fill="#fff">SODA</text>
       <ellipse cx="23" cy="9" rx="17" ry="5" fill="#c9c9d6" stroke="#1e0f33" stroke-width="3"/>
     </svg>
-    <p class="music-note">Mes 5 morceaux préférés. Clique sur un CD pour le mettre dans le lecteur ♪</p>
-    <div class="scroll-cue">défiler vers le bas<span></span></div>
+    <p class="music-note" data-i18n="mnote">Mes 5 morceaux préférés. Clique sur un CD pour le mettre dans le lecteur ♪</p>
+    <div class="scroll-cue"><em style="font-style:normal" data-i18n="scroll">défiler vers le bas</em><span></span></div>
   </div>
 
   <!-- Scene C : peinture -->
@@ -876,11 +953,11 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       <div class="studio" id="studio">
         <div class="spot"></div>
         <div class="fairy" data-n="26" data-sag="34"></div>
-        <svg class="plant" style="left:1%;top:44px;width:150px" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
-        <span class="scene-label">Intérêt_03 // Peinture &amp; dessin</span>
-        <div class="smallframes"><div style="background:linear-gradient(135deg,#ff6a1f,#9be22d)"></div><div style="background:radial-gradient(circle at 30% 40%,#ffb8dc,#8e24c9)"></div></div>
-        <div class="smallframes r"><div style="background:repeating-linear-gradient(45deg,#5ee8dc 0 10px,#fff 10px 20px)"></div><div style="background:conic-gradient(#e8b84a,#121212,#e8b84a)"></div></div>
-        <div class="frame"><div class="mat">
+        <svg class="plant deco" data-say="plant" style="left:1%;top:44px;width:150px" viewBox="0 0 150 420" aria-hidden="true"><use href="#pothos"/></svg>
+        <span class="scene-label" data-i18n="sl3">Intérêt_03 // Peinture &amp; dessin</span>
+        <div class="smallframes deco" data-say="frames"><div style="background:linear-gradient(135deg,#ff6a1f,#9be22d)"></div><div style="background:radial-gradient(circle at 30% 40%,#ffb8dc,#8e24c9)"></div></div>
+        <div class="smallframes r deco" data-say="frames"><div style="background:repeating-linear-gradient(45deg,#5ee8dc 0 10px,#fff 10px 20px)"></div><div style="background:conic-gradient(#e8b84a,#121212,#e8b84a)"></div></div>
+        <div class="frame deco" data-say="trout"><div class="mat">
           <svg viewBox="0 0 680 500" aria-label="Tableau : une truite arc-en-ciel sur fond rouge-orangé">
             <defs>
               <filter id="grain"><feTurbulence baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .1  0 0 0 0 .05  0 0 0 .35 0"/></filter>
@@ -930,10 +1007,10 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
             <g id="strokes" stroke-linecap="round" fill="none"></g>
           </svg>
         </div></div>
-        <div class="plaque">« TRUITE D'AUTOMNE » — ACRYLIQUE</div>
-        <div class="wall-neon neon">art ♥ code</div>
+        <div class="plaque" data-i18n="plaque">« TRUITE D'AUTOMNE » — ACRYLIQUE</div>
+        <div class="wall-neon neon deco" data-say="artcode">art ♥ code</div>
 
-        <div class="painter" id="painter">
+        <div class="painter deco" data-say="painter" id="painter">
           <!-- pose 1 : painting, arm raised -->
           <svg viewBox="0 0 200 360" class="show" aria-hidden="true">
             <ellipse cx="100" cy="354" rx="70" ry="6" fill="#000" opacity=".35"/>
@@ -1006,13 +1083,13 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
       </div>
 
       <footer class="contact" id="contact">
-        <h3 class="neon">ON EN PARLE ?</h3>
-        <p>Stage data science / IA · dès mai 2027</p>
+        <h3 class="neon" data-i18n="c_h">ON EN PARLE ?</h3>
+        <p data-i18n="c_p">Stage en data analyse et IA · à partir de mai 2027</p>
         <a class="clink" href="mailto:sheilaanasong@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm0 3v7h16v-7l-8 5z"/></svg>sheilaanasong@gmail.com</a>
         <a class="clink" href="https://www.linkedin.com/in/sheila-song" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 110 4 2 2 0 010-4zM2 9h4v12H2zm7 0h4v1.8c.6-1 1.9-2.1 4-2.1 4 0 5 2.6 5 6V21h-4v-5.5c0-1.4-.1-3.1-2-3.1s-2.2 1.5-2.2 3V21H9z"/></svg>LinkedIn</a>
         <a class="clink" href="https://github.com/sheilaanasong-commits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>GitHub</a>
-        <a class="clink cv" href="CV_Sheila_Song.pdf" download="CV_Sheila_Song.pdf"><svg viewBox="0 0 24 24"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>Télécharger le CV en PDF</a>
-        <div class="tester foot"><span>TESTER BRAINOMIET</span><b>BRAIN-344CJJ</b><button onclick="navigator.clipboard&&navigator.clipboard.writeText('BRAIN-344CJJ');this.textContent='Copié ✓'">Copier</button><small>Code testeur à saisir à l'inscription sur <a href="https://brainomiet-1062701598164.europe-west1.run.app" target="_blank" rel="noopener">brainomiet-…run.app ↗</a></small></div>
+        <a class="clink cv" href="CV_Sheila_Song.pdf" download="CV_Sheila_Song.pdf"><svg viewBox="0 0 24 24"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg><span data-i18n="cv">Télécharger le CV en PDF</span></a>
+        <div class="tester foot"><span>TESTER BRAINOMIET</span><b>BRAIN-344CJJ</b><button onclick="copyCode(this)" data-i18n="copy">Copier</button><small><span data-i18n="tfoot">Code testeur à saisir lors de l'inscription sur</span> <a href="https://brainomiet-1062701598164.europe-west1.run.app" target="_blank" rel="noopener">brainomiet-…run.app ↗</a></small></div>
       </footer>
     </div>
   </div>
@@ -1031,26 +1108,15 @@ footer.contact p{width:100%;text-align:center;font-family:var(--f-ui);color:#a99
 </div>
 
 <script>
-/* ---------------- Tresses (générées une fois, partagées par toutes les poses) ---------------- */
+let LANG='fr';try{const sv=localStorage.getItem('lang');LANG=sv||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en')}catch(e){}
+/* ---------------- Coiffure (chignon lisse + cheveux tombants) et guirlandes ---------------- */
 (function(){const NS='http://www.w3.org/2000/svg';
-  const host=document.querySelector('svg[aria-hidden] defs').parentNode,tmp=document.createElementNS(NS,'path');host.appendChild(tmp);
-  const strand=(d,w)=>{tmp.setAttribute('d',d);const L=tmp.getTotalLength(),step=w*.58;
-    let o=`<path d="${d}" fill="none" stroke="#12070f" stroke-width="${w+1.8}" stroke-linecap="round"/>`;
-    for(let l=0,k=0;l<L;l+=step,k++){const p=tmp.getPointAtLength(l),q=tmp.getPointAtLength(Math.min(L,l+1)),x=p.x.toFixed(1),y=p.y.toFixed(1);
-      const a=(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+(k%2?38:-38)).toFixed(0),off=(k%2?1:-1)*w*.16;
-      o+=`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${(p.y+off).toFixed(1)}" rx="${(w*.6).toFixed(2)}" ry="${(w*.34).toFixed(2)}" fill="${k%2?'#3b1b2a':'#4a2536'}" stroke="#12070f" stroke-width=".45"/>`+
-         `<ellipse cx="${(p.x-w*.15).toFixed(1)}" cy="${(p.y+off-w*.1).toFixed(1)}" rx="${(w*.28).toFixed(2)}" ry="${(w*.1).toFixed(2)}" fill="${k%3?'#7a4d63':'#c4a2ea'}" opacity="${k%3?.7:.45}"/></g>`}
-    return o};
-  const curl=(x,y,dir)=>`<path d="M${x} ${y} q${3*dir} 5 ${-1*dir} 9 q${-4*dir} 4 ${1*dir} 8" fill="none" stroke="#3a1a2a" stroke-width="1.8" stroke-linecap="round"/><path d="M${x+2*dir} ${y} q${4*dir} 4 ${2*dir} 10" fill="none" stroke="#4a2536" stroke-width="1.3" stroke-linecap="round"/>`;
-  let back='';const N=21;
-  for(let i=0;i<N;i++){const t=i/(N-1),ang=(200+140*t)*Math.PI/180,sx=80+38*Math.cos(ang),sy=64+34*Math.sin(ang);
-    const ex=16+128*t+(Math.sin(i*1.7)*4),ey=198+((i*7)%14),c1x=sx+(sx-80)*1.1,c1y=sy+50,c2x=ex+(ex-80)*.25,c2y=ey-70;
-    back+=strand(`M${sx.toFixed(1)} ${sy.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${ey}`,4.6)+curl(ex,ey,ex<80?-1:1)}
-  let front='';[[54,62,36,210,40,120,32,170],[51,70,46,204,42,126,40,168],[49,78,56,214,46,132,50,176]].forEach(([x0,y0,x1,y1,a,b,c,d])=>{
-    front+=strand(`M${x0} ${y0} C${a} ${b} ${c} ${d} ${x1} ${y1}`,4.6)+curl(x1,y1,-1);
-    const m=v=>160-v;front+=strand(`M${m(x0)} ${y0} C${m(a)} ${b} ${m(c)} ${d} ${m(x1)} ${y1}`,4.6)+curl(m(x1),y1,1)});
+  const back=`<path d="M47 70 C40 100 38 150 34 196 Q46 208 60 202 Q80 210 100 202 Q114 208 126 196 C122 150 120 100 113 70 C104 40 56 40 47 70Z" fill="url(#gHair)" stroke="#1e0f33" stroke-width="2.2" stroke-linejoin="round"/>
+   <g fill="none" stroke="#6b3f58" stroke-width="1.1" opacity=".7" stroke-linecap="round"><path d="M50 90 C46 130 44 160 42 196"/><path d="M58 110 C56 150 54 175 54 202"/><path d="M110 90 C114 130 116 160 118 196"/><path d="M102 110 C104 150 106 175 106 202"/><path d="M80 120 C80 160 80 185 80 206"/></g>
+   <path d="M44 100 C42 130 40 160 38 186" stroke="#e2c6ff" stroke-width="2.2" opacity=".4" fill="none" stroke-linecap="round"/><path d="M118 104 C120 134 121 160 122 180" stroke="#e2c6ff" stroke-width="1.6" opacity=".3" fill="none" stroke-linecap="round"/>`;
+  const lock=m=>{const X=v=>m?160-v:v;return `<path d="M${X(54)} 64 C${X(47)} 84 ${X(46)} 120 ${X(44)} 150 C${X(43)} 172 ${X(40)} 190 ${X(38)} 206 C${X(42)} 210 ${X(48)} 208 ${X(50)} 204 C${X(52)} 184 ${X(54)} 160 ${X(55)} 136 C${X(56)} 110 ${X(56)} 88 ${X(58)} 72Z" fill="url(#gHair)" stroke="#1e0f33" stroke-width="1.8" stroke-linejoin="round"/><path d="M${X(52)} 80 C${X(49)} 120 ${X(47)} 160 ${X(43)} 200" stroke="#6b3f58" stroke-width=".9" fill="none" opacity=".8"/><path d="M${X(51)} 90 C${X(50)} 110 ${X(49)} 130 ${X(48)} 146" stroke="#e2c6ff" stroke-width="1.4" opacity=".45" fill="none" stroke-linecap="round"/>`};
   document.querySelectorAll('.braids-back').forEach(g=>g.innerHTML=back);
-  document.querySelectorAll('.braids-front').forEach(g=>g.innerHTML=front);
+  document.querySelectorAll('.braids-front').forEach(g=>g.innerHTML=lock(false)+lock(true));
   /* guirlandes */
   const cols=['#ffe27a','#ff86d0','#5ee8dc','#c3a6ff','#ffb36b'];
   document.querySelectorAll('.fairy').forEach(el=>{const n=+el.dataset.n||18,sag=+(el.dataset.sag||38);
@@ -1070,76 +1136,109 @@ tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
 
 /* ---------------- Profil ---------------- */
-const lines=["Data scientist en devenir : je transforme les données en outils qu'on comprend.","Je construis des IA qui citent leurs sources.","Je fais chanter les marchés financiers.","Et le soir, je peins des truites."];
-const typed=document.getElementById('typed');let li=0,ci=0,del=false;
-(function type(){const s=lines[li];typed.textContent=s.slice(0,ci);
-  if(!del&&ci<s.length){ci++;setTimeout(type,36)}else if(!del){del=true;setTimeout(type,1800)}
-  else if(ci>0){ci--;setTimeout(type,12)}else{del=false;li=(li+1)%lines.length;setTimeout(type,300)}})();
+const TYPED={fr:"Data analyst en devenir, passionnée par l'IA appliquée à la tech, à la medtech et à la finance quantitative.",
+  en:"Aspiring data analyst, passionate about AI applied to tech, medtech and quantitative finance."};
+const typed=document.getElementById('typed');let typeT=null;
+function typeLine(str){clearTimeout(typeT);let ci=0;(function step(){typed.textContent=str.slice(0,ci);if(ci++<str.length)typeT=setTimeout(step,26)})()}
 document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;const t0=performance.now()+800;
   (function tick(now){const k=Math.min(1,Math.max(0,(now-t0)/1600));el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(tick)})(performance.now())});
-document.getElementById('ribbon').textContent="PYTHON ◆ FASTAPI ◆ RAG / LLM ◆ PGVECTOR ◆ HMM ◆ REACT + TYPESCRIPT ◆ THREE.JS ◆ DOCKER ◆ GOOGLE CLOUD ◆ SQL ◆ POWER BI ◆ IA RESPONSABLE ◆ ".repeat(6);
 const bn=document.getElementById('bigname');setInterval(()=>{bn.classList.remove('glitch');void bn.offsetWidth;bn.classList.add('glitch')},5200);
 
 /* ---------------- Projets ---------------- */
 const P=(cls,r,d,title,body)=>`<div class="postit ${cls}" style="--r:${r}deg;--d:${d}s"><h4>${title}</h4>${body}</div>`;
 const barChart=(rows,max,unit,colors)=>{const h=rows.length*34+10;return `<svg class="chart" viewBox="0 0 300 ${h}">${rows.map((r,i)=>{const w=r[1]/max*170;return `<text x="0" y="${i*34+20}" font-family="Special Elite" font-size="11">${r[0]}</text><rect x="110" y="${i*34+7}" width="${w}" height="18" fill="${colors[i%colors.length]}" stroke="#1e0f33" stroke-width="2"><animate attributeName="width" from="0" to="${w}" dur="1s" begin="1.6s" fill="freeze"/></rect><text x="${116+w}" y="${i*34+21}" font-family="Chakra Petch" font-weight="700" font-size="12">${r[1]}${unit}</text>`}).join('')}</svg>`};
-const groupChart=()=>{const rows=[["Panique 2008",80,100],["Panique 2020",73,100],["2017 haussier",0,93],["2022 nerveux",0,76]];
+const groupChart=L=>{const en=L==='en';const rows=[[en?"2008 panic":"Panique 2008",80,100],[en?"2020 panic":"Panique 2020",73,100],[en?"2017 bullish":"2017 haussier",0,93],[en?"2022 nervous":"2022 nerveux",0,76]];
   return `<svg class="chart" viewBox="0 0 300 200">${rows.map((r,i)=>{const y=i*44+6,a=r[1]*1.6,b=r[2]*1.6;return `<text x="0" y="${y+18}" font-family="Special Elite" font-size="11">${r[0]}</text>
   <rect x="104" y="${y}" width="${a}" height="15" fill="#c9c4d6" stroke="#1e0f33" stroke-width="1.5"><animate attributeName="width" from="0" to="${a}" dur=".9s" begin="1.6s" fill="freeze"/></rect>
   <rect x="104" y="${y+18}" width="${b}" height="15" fill="#ff7fd1" stroke="#1e0f33" stroke-width="1.5"><animate attributeName="width" from="0" to="${b}" dur=".9s" begin="1.8s" fill="freeze"/></rect>
   <text x="${110+b}" y="${y+30}" font-family="Chakra Petch" font-size="11" font-weight="700">${r[2]}%</text>`}).join('')}
   <rect x="104" y="184" width="10" height="10" fill="#c9c4d6" stroke="#1e0f33"/><text x="118" y="193" font-family="Chakra Petch" font-size="11">K-Means</text>
-  <rect x="190" y="184" width="10" height="10" fill="#ff7fd1" stroke="#1e0f33"/><text x="204" y="193" font-family="Chakra Petch" font-size="11">HMM (retenu)</text></svg>`};
+  <rect x="190" y="184" width="10" height="10" fill="#ff7fd1" stroke="#1e0f33"/><text x="204" y="193" font-family="Chakra Petch" font-size="11">${en?'HMM (selected)':'HMM (retenu)'}</text></svg>`};
 
-const BINDERS={
- brainomiet:{footer:`<div class="tester"><span>CODE TESTEUR</span><b id="tcode">BRAIN-344CJJ</b><button onclick="navigator.clipboard&&navigator.clipboard.writeText('BRAIN-344CJJ');this.textContent='Copié ✓'">Copier</button><small>À saisir à l'inscription sur <a href="https://brainomiet-1062701598164.europe-west1.run.app" target="_blank" rel="noopener">brainomiet</a></small></div>`,color:'#ff7fd1',title:'BRAINOMIET',cover:'#8e8c7a',coverTxt:'BRAINOMIET_01',coverC:'#262519',kicker:'Projet 01 · IA médicale · 09.2026 → aujourd\'hui',
-  tagline:'Assistant d\'étude <mark class="p">bilingue</mark> pour étudiants en médecine : chat sourcé, anatomie 3D, flashcards & quiz.',
+const BRAIN_URL='https://brainomiet-1062701598164.europe-west1.run.app';
+function makeBinders(L){const en=L==='en',t=(fr,e)=>en?e:fr;
+ return {
+ brainomiet:{color:'#ff7fd1',title:'BRAINOMIET',cover:'#8e8c7a',coverTxt:'BRAINOMIET_01',coverC:'#262519',
+  kicker:t('Projet 01 · IA appliquée à la santé · depuis septembre 2026','Project 01 · AI for healthcare · since September 2026'),
+  tagline:t('Un assistant d\'étude <mark class="p">bilingue</mark> destiné aux étudiants en médecine, qui associe un chat sourcé, un atlas anatomique 3D, des flashcards et des quiz.',
+            'A <mark class="p">bilingual</mark> study assistant for medical students, combining a sourced chat, a 3D anatomy atlas, flashcards and quizzes.'),
+  footer:`<div class="tester"><span>${t('CODE TESTEUR','TESTER CODE')}</span><b>BRAIN-344CJJ</b><button onclick="copyCode(this)">${t('Copier','Copy')}</button><small>${t('À saisir lors de l\'inscription sur','Enter it when signing up on')} <a href="${BRAIN_URL}" target="_blank" rel="noopener">Brainomiet ↗</a></small></div>`,
   left:[
-   P('', -1.5, 1.0,'POURQUOI ?',`<p>Les étudiants en médecine révisent avec des IA qui <mark class="p">inventent parfois leurs réponses</mark>. Brainomiet répond <mark>uniquement à partir de sources médicales indexées</mark> et le dit quand il n'en a pas.</p>`),
-   P('blue', 1.8, 1.15,'COMMENT ?',`<p>Pipeline <mark class="b">RAG</mark> en 5 étapes : expansion des acronymes → recherche vectorielle (<mark>pgvector</mark>, 8 passages) → seuil de pertinence 0,80 → rédaction Mistral avec citation → <mark class="g">garde-fous</mark> (phrases non citées supprimées + contrôle NLI).</p>`),
-   P('green', -1, 1.3,'QUELLES COMPÉTENCES ?',`<ul><li><b>Hard :</b> <mark class="g">Python/FastAPI</mark>, LLM & embeddings, PostgreSQL, React/TS, <mark class="g">three.js</mark>, Docker, Cloud Run, ~270 tests CI</li><li><b>Soft :</b> <mark>recrutement de testeurs</mark>, écoute des retours, rigueur éthique (données pseudonymisées)</li></ul>`)
+   P('', -1.5, 1.0,t('POURQUOI ?','WHY?'),t(
+    `<p>Les étudiants en médecine révisent de plus en plus avec des IA génératives ; or, celles-ci <mark class="p">produisent parfois des réponses inexactes</mark>. Brainomiet répond donc <mark>exclusivement à partir de sources médicales indexées</mark> et signale explicitement l'absence de source fiable.</p>`,
+    `<p>Medical students increasingly revise with generative AI; however, these tools <mark class="p">sometimes produce inaccurate answers</mark>. Brainomiet therefore answers <mark>exclusively from indexed medical sources</mark> and explicitly flags when no reliable source is available.</p>`)),
+   P('blue', 1.8, 1.15,t('COMMENT ?','HOW?'),t(
+    `<p>Le système repose sur un pipeline <mark class="b">RAG</mark> en cinq étapes : d'abord, l'expansion des acronymes ; ensuite, une recherche vectorielle (<mark>pgvector</mark>, 8 passages) filtrée par un seuil de pertinence de 0,80 ; puis la rédaction par Mistral avec citations ; enfin, des <mark class="g">garde-fous</mark> qui suppriment toute phrase non sourcée et vérifient la cohérence par NLI.</p>`,
+    `<p>The system relies on a five-step <mark class="b">RAG</mark> pipeline: first, acronym expansion; next, a vector search (<mark>pgvector</mark>, 8 passages) filtered by a 0.80 relevance threshold; then drafting by Mistral with citations; finally, <mark class="g">guardrails</mark> that remove any unsourced sentence and check consistency through NLI.</p>`)),
+   P('green', -1, 1.3,t('QUELLES COMPÉTENCES ?','WHICH SKILLS?'),t(
+    `<ul><li><b>Techniques :</b> <mark class="g">Python et FastAPI</mark>, LLM et embeddings, PostgreSQL, React/TypeScript, <mark class="g">three.js</mark>, Docker, Cloud Run et près de 270 tests automatisés.</li><li><b>Transversales :</b> <mark>recrutement et suivi des testeurs</mark>, prise en compte des retours utilisateurs et rigueur éthique (données pseudonymisées).</li></ul>`,
+    `<ul><li><b>Technical:</b> <mark class="g">Python and FastAPI</mark>, LLMs and embeddings, PostgreSQL, React/TypeScript, <mark class="g">three.js</mark>, Docker, Cloud Run and nearly 270 automated tests.</li><li><b>Soft skills:</b> <mark>recruiting and following up testers</mark>, acting on user feedback and ethical rigour (pseudonymised data).</li></ul>`))
   ],
   right:[
-   P('orange', 1.2, 1.45,'FONCTIONNEMENT ?',`<ul><li><mark>Chat sourcé</mark> : chaque phrase renvoie à un document (PubMed, MedlinePlus…)</li><li><mark class="b">Viewer 3D</mark> synchronisé : « asthme » → poumons surlignés</li><li>Flashcards & quiz depuis une réponse ou un PDF, <mark class="g">répétition espacée</mark></li><li>Dashboard « Pilotage » FR/EN</li></ul>`),
-   P('pink', -1.6, 1.6,'MÉTRIQUES',`<ul><li><mark class="p">47 testeurs · 8 pays</mark></li><li><mark>85 %</mark> des questions traitées avec sources</li><li>Utilisabilité <mark class="g">83/100</mark></li><li>Exactitude <mark class="b">4,4/5</mark> (5 médecins)</li></ul>`),
-   P('white full', .6, 1.75,'LE GRAPHE QUI MARQUE',`${barChart([["Réponses sourcées",85],["Utilisabilité",83],["Exactitude méd.",88]],100,'%',['#ff9ed8','#a8ff7a','#7fe8ff'])}<p style="font-size:11px">Exactitude : 4,4/5 ramené en %.</p><a class="golink" href="https://brainomiet-1062701598164.europe-west1.run.app" target="_blank" rel="noopener">→ ESSAYER BRAINOMIET EN LIGNE</a>`)
+   P('orange', 1.2, 1.45,t('FONCTIONNEMENT ?','HOW DOES IT WORK?'),t(
+    `<ul><li>Un <mark>chat sourcé</mark>, dans lequel chaque phrase renvoie à un document (PubMed, MedlinePlus…).</li><li>Un <mark class="b">atlas 3D</mark> synchronisé : la mention de l'asthme met, par exemple, les poumons en évidence.</li><li>Des flashcards et des quiz générés à partir d'une réponse ou d'un PDF, avec <mark class="g">répétition espacée</mark>.</li><li>Un tableau de bord de pilotage disponible en français et en anglais.</li></ul>`,
+    `<ul><li>A <mark>sourced chat</mark> in which every sentence links to a document (PubMed, MedlinePlus…).</li><li>A synchronised <mark class="b">3D atlas</mark>: mentioning asthma, for instance, highlights the lungs.</li><li>Flashcards and quizzes generated from an answer or a PDF, with <mark class="g">spaced repetition</mark>.</li><li>A monitoring dashboard available in French and English.</li></ul>`)),
+   P('pink', -1.6, 1.6,t('MÉTRIQUES','KEY METRICS'),t(
+    `<ul><li><mark class="p">47 testeurs répartis dans 8 pays</mark></li><li><mark>85 %</mark> des questions traitées avec sources</li><li>Score d'utilisabilité (SUS) de <mark class="g">83/100</mark></li><li>Exactitude évaluée à <mark class="b">4,4/5</mark> par cinq médecins</li></ul>`,
+    `<ul><li><mark class="p">47 testers across 8 countries</mark></li><li><mark>85%</mark> of questions answered with sources</li><li>Usability score (SUS) of <mark class="g">83/100</mark></li><li>Accuracy rated <mark class="b">4.4/5</mark> by five physicians</li></ul>`)),
+   P('white full', .6, 1.75,t('LE GRAPHE QUI MARQUE','KEY CHART'),`${barChart(en?[["Sourced answers",85],["Usability",83],["Medical accuracy",88]]:[["Réponses sourcées",85],["Utilisabilité",83],["Exactitude méd.",88]],100,'%',['#ff9ed8','#a8ff7a','#7fe8ff'])}<p style="font-size:11px">${t('Exactitude : note de 4,4/5 convertie en pourcentage.','Accuracy: 4.4/5 rating converted to a percentage.')}</p><a class="golink" href="${BRAIN_URL}" target="_blank" rel="noopener">${t('→ ESSAYER BRAINOMIET EN LIGNE','→ TRY BRAINOMIET ONLINE')}</a>`)
   ]},
- market:{color:'#7b55e6',title:'MARKET SYMPHONY',cover:'#ece6d3',coverTxt:'MARKET SYMPHONY',coverC:'#16140f',kicker:'Projet 02 · ML + finance + art génératif · 2026',
-  tagline:'Écouter et voir le marché : <mark class="b">chaque séance devient une note</mark>, chaque régime une ambiance.',
+ market:{color:'#7b55e6',title:'MARKET SYMPHONY',cover:'#ece6d3',coverTxt:'MARKET SYMPHONY',coverC:'#16140f',
+  kicker:t('Projet 02 · Machine learning, finance et art génératif · 2026','Project 02 · Machine learning, finance and generative art · 2026'),
+  tagline:t('Rendre le marché audible et visible : <mark class="b">chaque séance devient une note</mark> et chaque régime, une ambiance.',
+            'Making the market audible and visible: <mark class="b">each trading day becomes a note</mark> and each regime, a mood.'),
   left:[
-   P('', 1.4, 1.0,'POURQUOI ?',`<p>Les marchés se lisent en courbes illisibles pour le grand public. Objectif : rendre <mark>krachs, bulles et volatilité perceptibles</mark> — une démo compréhensible <mark class="p">en moins de 30 s</mark>.</p>`),
-   P('blue', -1.6, 1.15,'COMMENT ?',`<p>yfinance → <mark class="b">feature engineering</mark> (rendement, volatilité, momentum, drawdown) → <mark>HMM gaussien à 4 états</mark> (vs K-Means) → API FastAPI qui renvoie une « partition » → <mark class="g">Tone.js + p5.js</mark> la jouent.</p>`),
-   P('green', 1, 1.3,'QUELLES COMPÉTENCES ?',`<ul><li><b>Hard :</b> <mark class="g">apprentissage non supervisé</mark> (HMM, BIC, silhouette), pandas, FastAPI, React/TS, Docker, Vercel + Render</li><li><b>Soft :</b> <mark>vulgarisation</mark>, créativité, gestion de projet en 6 sprints</li></ul>`)
+   P('', 1.4, 1.0,t('POURQUOI ?','WHY?'),t(
+    `<p>Les marchés financiers restent difficiles à lire pour le grand public, car ils se présentent sous forme de courbes abstraites. L'objectif est donc de rendre <mark>krachs, bulles et volatilité perceptibles</mark>, grâce à une démonstration compréhensible <mark class="p">en moins de 30 secondes</mark>.</p>`,
+    `<p>Financial markets remain hard to read for the general public, since they appear as abstract curves. The goal is therefore to make <mark>crashes, bubbles and volatility perceptible</mark> through a demo that can be understood <mark class="p">in under 30 seconds</mark>.</p>`)),
+   P('blue', -1.6, 1.15,t('COMMENT ?','HOW?'),t(
+    `<p>Les données sont d'abord extraites avec yfinance, puis enrichies par <mark class="b">feature engineering</mark> (rendement, volatilité, momentum, drawdown). Un <mark>HMM gaussien à quatre états</mark>, comparé à un K-Means, identifie ensuite les régimes de marché. Enfin, une API FastAPI génère une « partition » que <mark class="g">Tone.js et p5.js</mark> interprètent.</p>`,
+    `<p>Data is first extracted with yfinance, then enriched through <mark class="b">feature engineering</mark> (returns, volatility, momentum, drawdown). A <mark>four-state Gaussian HMM</mark>, benchmarked against K-Means, then identifies market regimes. Finally, a FastAPI service generates a “score” that <mark class="g">Tone.js and p5.js</mark> perform.</p>`)),
+   P('green', 1, 1.3,t('QUELLES COMPÉTENCES ?','WHICH SKILLS?'),t(
+    `<ul><li><b>Techniques :</b> <mark class="g">apprentissage non supervisé</mark> (HMM, critère BIC, score de silhouette), pandas, FastAPI, React/TypeScript, Docker, déploiement sur Vercel et Render.</li><li><b>Transversales :</b> <mark>vulgarisation</mark>, créativité et gestion de projet en six sprints.</li></ul>`,
+    `<ul><li><b>Technical:</b> <mark class="g">unsupervised learning</mark> (HMM, BIC, silhouette score), pandas, FastAPI, React/TypeScript, Docker, deployment on Vercel and Render.</li><li><b>Soft skills:</b> <mark>science communication</mark>, creativity and project management over six sprints.</li></ul>`))
   ],
   right:[
-   P('orange', -1.2, 1.45,'FONCTIONNEMENT ?',`<ul><li>Choisir un actif + une période (ex. <mark>krach 2008</mark>)</li><li>Régimes <mark class="b">calme · haussier · nerveux · panique</mark></li><li>Rendement → hauteur de note, volatilité → <mark class="p">tempo</mark></li><li>Jeu « Devine le krach », 6 langues</li></ul>`),
-   P('pink', 1.6, 1.6,'MÉTRIQUES',`<ul><li><mark class="p">6 697 séances</mark> S&P 500 (2000→2026)</li><li>Panique 2008 & 2020 : <mark>100 %</mark> détectées</li><li>Durée moyenne d'un régime : <mark class="g">31,4 j</mark> (vs 5,7 K-Means)</li><li>API < 2 s · 60 fps</li></ul>`),
-   P('white full', -.5, 1.75,'LE GRAPHE QUI MARQUE',`${groupChart()}<a class="golink" href="https://market-symphony.vercel.app" target="_blank" rel="noopener">→ ÉCOUTER LE PROJET EN LIGNE</a>`)
+   P('orange', -1.2, 1.45,t('FONCTIONNEMENT ?','HOW DOES IT WORK?'),t(
+    `<ul><li>L'utilisateur choisit un actif et une période (par exemple, le <mark>krach de 2008</mark>).</li><li>Le modèle distingue alors quatre régimes : <mark class="b">calme, haussier, nerveux et panique</mark>.</li><li>Le rendement détermine la hauteur des notes, tandis que la volatilité fixe le <mark class="p">tempo</mark>.</li><li>Un jeu, « Devine le krach », est par ailleurs proposé en six langues.</li></ul>`,
+    `<ul><li>The user selects an asset and a period (for example, the <mark>2008 crash</mark>).</li><li>The model then distinguishes four regimes: <mark class="b">calm, bullish, nervous and panic</mark>.</li><li>Returns set the pitch of the notes, while volatility sets the <mark class="p">tempo</mark>.</li><li>In addition, a “Guess the crash” game is available in six languages.</li></ul>`)),
+   P('pink', 1.6, 1.6,t('MÉTRIQUES','KEY METRICS'),t(
+    `<ul><li><mark class="p">6 697 séances</mark> du S&P 500 analysées (2000-2026)</li><li>Paniques de 2008 et de 2020 : <mark>100 %</mark> détectées</li><li>Durée moyenne d'un régime : <mark class="g">31,4 jours</mark>, contre 5,7 avec K-Means</li><li>Réponse de l'API en moins de 2 s et animation à 60 fps</li></ul>`,
+    `<ul><li><mark class="p">6,697 S&P 500 trading days</mark> analysed (2000-2026)</li><li>2008 and 2020 panics: <mark>100%</mark> detected</li><li>Average regime length: <mark class="g">31.4 days</mark>, versus 5.7 with K-Means</li><li>API response under 2 s and 60 fps animation</li></ul>`)),
+   P('white full', -.5, 1.75,t('LE GRAPHE QUI MARQUE','KEY CHART'),`${groupChart(L)}<a class="golink" href="https://market-symphony.vercel.app" target="_blank" rel="noopener">${t('→ ÉCOUTER LE PROJET EN LIGNE','→ LISTEN TO THE PROJECT ONLINE')}</a>`)
   ]},
- parcours:{color:'#c8901e',title:'MON PARCOURS',cover:'#121212',coverTxt:'PARCOURS_03',coverC:'#e8b84a',kicker:'Clinique de l\'IA · stage · projet académique',
-  tagline:'Ce que j\'ai construit <mark>en équipe, en entreprise et à l\'école</mark>.',
+ parcours:{color:'#c8901e',title:t('MON PARCOURS','MY JOURNEY'),cover:'#121212',coverTxt:'PARCOURS_03',coverC:'#e8b84a',
+  kicker:t('Clinique de l\'IA · stage · projet académique','AI Clinic · internship · academic project'),
+  tagline:t('Les projets que j\'ai menés <mark>en équipe, en entreprise et dans le cadre de ma formation</mark>.','Projects I have carried out <mark>in teams, in companies and as part of my studies</mark>.'),
   left:[
-   P('', -1.4, 1.0,'ALLIANCE EXPERT — Clinique de l\'IA',`<p style="font-size:12px">09.2026 → auj. · équipe de 7</p><p>Brief quotidien <mark>priorisé pour managers</mark> à partir de Microsoft 365 (Graph, FastAPI, Docker). Moteur de classement <mark class="b">explicable</mark> : filtres anti-bruit + pondérations <mark class="g">Bradley-Terry</mark>.</p><p><b>Métriques :</b> validé sur <mark class="p">4 463 e-mails / 195 événements</mark> synthétiques.</p>`),
-   P('blue', 1.6, 1.2,'FB CONSULTING — Stage',`<p style="font-size:12px">05 → 07.2026 · Dév. Web & IA</p><p>Chatbot <mark class="b">RAG</mark> (embeddings, pgvector, LLM) + évaluation continue en CI/CD.</p><p><b>Métriques :</b> <mark>50 000 passages</mark>, latence p95 < 2,5 s, <mark class="p">−40 % d'hallucinations</mark>, 80 % de couverture de tests.</p>`)
+   P('', -1.4, 1.0,t('ALLIANCE EXPERT — Clinique de l\'IA','ALLIANCE EXPERT — AI Clinic'),t(
+    `<p style="font-size:12px">Depuis septembre 2026 · équipe de 7 personnes</p><p>Conception d'un brief quotidien <mark>hiérarchisé à destination des managers</mark>, à partir des données Microsoft 365 (Graph, FastAPI, Docker). Le moteur de classement, volontairement <mark class="b">explicable</mark>, combine des filtres anti-bruit et des pondérations de type <mark class="g">Bradley-Terry</mark>.</p><p><b>Résultats :</b> validation sur <mark class="p">4 463 e-mails et 195 événements</mark> synthétiques.</p>`,
+    `<p style="font-size:12px">Since September 2026 · team of 7</p><p>Design of a <mark>prioritised daily brief for managers</mark>, built from Microsoft 365 data (Graph, FastAPI, Docker). The ranking engine, deliberately <mark class="b">explainable</mark>, combines noise filters with <mark class="g">Bradley-Terry</mark> weightings.</p><p><b>Results:</b> validated on <mark class="p">4,463 emails and 195 events</mark> (synthetic data).</p>`)),
+   P('blue', 1.6, 1.2,t('FB CONSULTING — Stage','FB CONSULTING — Internship'),t(
+    `<p style="font-size:12px">Mai → juillet 2026 · Développement web et IA</p><p>Développement d'un chatbot <mark class="b">RAG</mark> (embeddings, pgvector, LLM), accompagné d'une évaluation continue intégrée à la chaîne CI/CD.</p><p><b>Résultats :</b> <mark>50 000 passages</mark> indexés, latence p95 inférieure à 2,5 s, <mark class="p">hallucinations réduites de 40 %</mark> et 80 % de couverture de tests.</p>`,
+    `<p style="font-size:12px">May → July 2026 · Web & AI development</p><p>Development of a <mark class="b">RAG</mark> chatbot (embeddings, pgvector, LLM), together with continuous evaluation built into the CI/CD pipeline.</p><p><b>Results:</b> <mark>50,000 passages</mark> indexed, p95 latency under 2.5 s, <mark class="p">hallucinations reduced by 40%</mark> and 80% test coverage.</p>`))
   ],
   right:[
-   P('green', -1, 1.35,'MARCHÉ DE L\'ART — Projet académique',`<p style="font-size:12px">01 → 04.2026</p><p>Plateforme d'aide à la décision : ingestion multi-sources (<mark class="g">Airflow</mark>), dédoublonnage, <mark>NLP + séries temporelles</mark>, API & dashboard.</p><p><b>Métriques :</b> <mark class="b">100 000 œuvres</mark>, < 1 % doublons, 5 tendances à 85 %, MAPE 11 %.</p>`),
-   P('orange full', .5, 1.6,'★ COMPÉTENCES TECHNIQUES DÉVELOPPÉES',`<ul>
+   P('green', -1, 1.35,t('MARCHÉ DE L\'ART — Projet académique','ART MARKET — Academic project'),t(
+    `<p style="font-size:12px">Janvier → avril 2026</p><p>Conception d'une plateforme d'aide à la décision : ingestion multi-sources orchestrée par <mark class="g">Airflow</mark>, dédoublonnage, puis analyse par <mark>NLP et séries temporelles</mark>, restituée au moyen d'une API et d'un tableau de bord.</p><p><b>Résultats :</b> <mark class="b">100 000 œuvres</mark> traitées, moins de 1 % de doublons, cinq tendances identifiées avec 85 % de précision et une MAPE de 11 %.</p>`,
+    `<p style="font-size:12px">January → April 2026</p><p>Design of a decision-support platform: multi-source ingestion orchestrated by <mark class="g">Airflow</mark>, deduplication, then <mark>NLP and time-series</mark> analysis, delivered through an API and a dashboard.</p><p><b>Results:</b> <mark class="b">100,000 artworks</mark> processed, under 1% duplicates, five trends identified with 85% precision and an 11% MAPE.</p>`)),
+   P('orange full', .5, 1.6,t('★ COMPÉTENCES TECHNIQUES DÉVELOPPÉES','★ TECHNICAL SKILLS DEVELOPED'),`<ul>
      <li><b>Brainomiet</b> — <mark>RAG</mark>, pgvector, Mistral, NLI, React/three.js, Cloud Run</li>
-     <li><b>Market Symphony</b> — <mark class="b">HMM / K-Means</mark>, features financières, Tone.js/p5.js, Docker</li>
-     <li><b>Alliance Expert</b> — <mark class="g">Microsoft Graph</mark>, ranking Bradley-Terry, tests de scoring</li>
-     <li><b>FB Consulting</b> — <mark class="p">évaluation de RAG</mark>, garde-fous, CI/CD</li>
-     <li><b>Marché de l'art</b> — <mark>Airflow</mark>, NLP, séries temporelles, SQL</li></ul>`)
+     <li><b>Market Symphony</b> — <mark class="b">HMM / K-Means</mark>, ${t('variables financières','financial features')}, Tone.js/p5.js, Docker</li>
+     <li><b>Alliance Expert</b> — <mark class="g">Microsoft Graph</mark>, ${t('classement Bradley-Terry, tests de scoring','Bradley-Terry ranking, scoring tests')}</li>
+     <li><b>FB Consulting</b> — <mark class="p">${t('évaluation de RAG','RAG evaluation')}</mark>, ${t('garde-fous','guardrails')}, CI/CD</li>
+     <li><b>${t('Marché de l\'art','Art market')}</b> — <mark>Airflow</mark>, NLP, ${t('séries temporelles','time series')}, SQL</li></ul>`)
   ]}
-};
+ }}
 const ov=document.getElementById('overlay'),leafL=document.getElementById('leafL'),leafR=document.getElementById('leafR'),coverFront=document.getElementById('coverFront');
 let lastBinder=null;
-function openBinder(key,el){
-  const b=BINDERS[key];lastBinder=el;
+let openKey=null;
+function renderBinder(key){const b=makeBinders(LANG)[key];
   coverFront.style.background=b.cover;
   coverFront.innerHTML=`<div style="position:absolute;top:26px;left:22px;writing-mode:vertical-rl;font-family:Anton;font-size:70px;color:${b.coverC}">${b.coverTxt}</div>`;
   leafL.innerHTML=`<div class="pinned"><span class="kicker">${b.kicker}</span><h2 style="color:${b.color}">${b.title}</h2></div><p class="tagline">${b.tagline}</p><div class="board">${b.left.join('')}</div>`;
-  leafR.innerHTML=`<div class="board" style="margin-top:20px">${b.right.join('')}</div>${b.footer||''}`;
+  leafR.innerHTML=`<div class="board" style="margin-top:20px">${b.right.join('')}</div>${b.footer||''}`}
+function openBinder(key,el){lastBinder=el;openKey=key;renderBinder(key);
   leafL.scrollTop=leafR.scrollTop=0;
   ov.classList.remove('open','done');ov.classList.add('on');
   requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('open')));
@@ -1191,7 +1290,7 @@ const BOOKS=[
     <div class="seg" style="width:50px;border-left:3px solid #1e0f33;font-size:18px;color:#ffd400">🗝</div>`,'linear-gradient(90deg,#141414,#2a2a2a 50%,#141414)',540,66,6,.3)
 ];
 const stack=document.getElementById('stack');
-BOOKS.forEach((b,i)=>{const d=document.createElement('div');d.className='book';
+BOOKS.forEach((b,i)=>{const d=document.createElement('div');d.className='book';d.dataset.book=i;d.tabIndex=0;d.setAttribute('role','button');
   d.style.cssText=`--bg:${b.bg};--w:${b.w}px;--h:${b.h}px;--x:${b.x}px;--r:${b.r}deg;--d:${.12+i*.08}s`;d.innerHTML=b.html;stack.appendChild(d)});
 function rescaleStack(){const sc=document.getElementById('lecture');const wrap=document.getElementById('stackWrap');
   wrap.style.transform='translateX(-50%)';const avail=sc.clientHeight-62-130;const s=Math.min(1.15,avail/wrap.offsetHeight,(sc.clientWidth-30)/wrap.offsetWidth);
@@ -1222,7 +1321,7 @@ CDS.forEach((c,i)=>{c.file=`music/cd${c.n}.mp3`;c.cover=`covers/cd${c.n}.jpg`;
   const b=document.createElement('button');b.className='cd';b.style.setProperty('--r',[-6,4,-2,7,-4][i]+'deg');
   b.innerHTML=`<span class="art" style="background:${c.art}"></span><img class="cover" alt="" src="${c.cover}"><span class="no">${i+1}</span><span class="lbl">${c.title}<small>${c.artist}</small></span>`;
   const img=b.querySelector('img');img.onload=()=>{c.coverOK=true;c.localCover=true;b.classList.add('has-cover');if(cur===i)setDiscArt(c)};img.onerror=()=>img.remove();
-  b.setAttribute('aria-label',`Lire le CD ${i+1} : ${c.title} — ${c.artist}`);b.addEventListener('click',()=>loadCD(i,true));cdsEl.appendChild(b)});
+  b.setAttribute('aria-label',`Lire le CD ${i+1} : ${c.title} — ${c.artist}`);b.addEventListener('click',()=>{loadCD(i,true);say(SAY[LANG].cds[i])});cdsEl.appendChild(b)});
 let cur=-1,playing=false,audio=new Audio(),ctx=null,synthTimer=null,noteTimer=null;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function synthStart(c){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
@@ -1237,7 +1336,7 @@ function setPlaying(p){playing=p;btnPlay.textContent=p?'❚❚':'▶';player.cla
 function spawnNote(){const n=document.createElement('span');n.className='note';n.textContent=['♪','♫','♩','♬'][Math.random()*4|0];
   n.style.left=(30+Math.random()*40)+'%';n.style.top='18%';n.style.color=['#fff','#ffe27a','#5ee8dc','#ff9ed8'][Math.random()*4|0];n.style.setProperty('--dx',(Math.random()*140-70)+'px');
   document.getElementById('notes').appendChild(n);setTimeout(()=>n.remove(),2600)}
-function updateLink(c){spot.href=c.link||('https://open.spotify.com/search/'+encodeURIComponent(c.title+' '+c.artist));spot.innerHTML=`▶ Écouter « ${c.title} » en entier ↗`;spot.hidden=false}
+function updateLink(c){spot.href=c.link||('https://open.spotify.com/search/'+encodeURIComponent(c.title+' '+c.artist));spot.innerHTML=LANG==='en'?`▶ Listen to “${c.title}” in full ↗`:`▶ Écouter « ${c.title} » en entier ↗`;spot.hidden=false}
 function setDiscArt(c){disc.style.setProperty('--label',c.label);disc.style.setProperty('--art',c.coverOK?`url("${c.cover}")`:c.art)}
 function loadCD(i,autoplay){stopAll();cur=i;const c=CDS[i];
   document.querySelectorAll('.cd').forEach((e,k)=>e.classList.toggle('sel',k===i));
@@ -1263,7 +1362,8 @@ const spots=[
  {x:`calc(50% + ${half} - 20px)`,p:0,m:true},{x:`calc(50% + ${half} + 90px)`,p:1,m:true},
  {x:`calc(50% - ${half} - 150px)`,p:2,m:false},{x:`calc(50% - ${half} - 270px)`,p:1,m:false},{x:`calc(50% - ${half} - 160px)`,p:0,m:false}];
 let si=0;const pal=['#ff6a1f','#9be22d','#5ee8dc','#ffe27a','#ff7fd1','#fff6dc'];
-function painterStep(){const s=spots[si%spots.length];painter.style.left=s.x;
+const spotsM=[{x:'calc(100% - 190px)',p:0,m:true},{x:'calc(100% - 170px)',p:1,m:true},{x:'8px',p:2,m:false},{x:'24px',p:1,m:false},{x:'10px',p:0,m:false}];
+function painterStep(){const L=innerWidth<700?spotsM:spots,s=L[si%L.length];painter.style.left=s.x;
   poses.forEach((p,k)=>{p.classList.toggle('show',k===s.p);p.classList.toggle('mirror',s.m)});
   if(s.p!==1){for(let k=0;k<3;k++){const st=document.createElementNS('http://www.w3.org/2000/svg','path');const x=(s.m?360:40)+Math.random()*260,y=40+Math.random()*400;
     st.setAttribute('d',`M${x} ${y} q${20+Math.random()*30} ${-10+Math.random()*20} ${50+Math.random()*30} ${Math.random()*10}`);st.setAttribute('stroke',pal[Math.random()*pal.length|0]);
@@ -1274,6 +1374,176 @@ function painterStep(){const s=spots[si%spots.length];painter.style.left=s.x;
     document.getElementById('studio').appendChild(sp);setTimeout(()=>sp.remove(),2500)}
   si++}
 painterStep();setInterval(painterStep,2900);
+
+/* ---------------- Textes FR / EN ---------------- */
+const I18N_EN={
+ tab1:'Profile',tab2:'Projects',tab3:'Interests',
+ chip:'Paris · Available from May 2027',
+ h_about:'// About',h_edu:'// Education',h_goals:'// Goals',
+ about:'A <span class="hl">second-year student in the Grande École Programme in AI &amp; Data Science</span> at aivancity, I am working towards becoming a data analyst. I enjoy starting from data to inform decisions: I collect it, analyse it rigorously and then translate it into clear indicators. I am particularly interested in AI applied to tech, medtech and quantitative finance, and I make a point of designing <span class="hm">responsible solutions</span> that respect the ethical use of data.',
+ edu:'<div><small>2025 → NOW</small><b>Grande École Programme — AI &amp; Data Science</b><br>aivancity, Paris</div><div><small>2026</small><b>AI Clinic</b><br>Projects delivered for partner companies</div><div><small>LANGUAGES</small>French (native) · <span class="hc">English C1</span> · Mandarin A2</div>',
+ goals:'<li><span class="hl">Internship of at least 3 months from May 2027</span></li><li>Data analysis, data science and AI engineering</li><li>Building <span class="hm">traceable</span>, useful AI, particularly in healthcare and finance</li>',
+ st1:'testers',st2:'countries',st3:'automated tests',st4:'S&amp;P 500 trading days',
+ cta:'Open the binders ▸',
+ f1:'Name<b>Sheila Song</b>',f2:'Profile<b>Data Analyst</b>',f3:'Based in<b>Paris, FR</b>',f4:'Level<b>Grande École Programme · Year 2</b>',f5:'Fields<b>AI · Tech · Medtech · Quantitative finance</b>',
+ sl1:'Interest_01 // Reading',sl2:'Interest_02 // Music',sl3:'Interest_03 // Painting &amp; drawing',
+ signT:'MY READS',signS:'THRILLER · CLASSIC · ROMANCE',readHint:'Click a book and I\'ll tell you what I thought!',
+ mnote:'My 5 favourite tracks. Click a CD to put it in the player ♪',scroll:'scroll down',
+ plaque:'“AUTUMN TROUT” — ACRYLIC',
+ c_h:'LET\'S TALK?',c_p:'Data analysis &amp; AI internship · from May 2027',cv:'Download my CV (PDF)',
+ cov1:'Medical RAG &nbsp; 3D anatomy &nbsp; Flashcards &nbsp; Sources',cov2:'LOG 00:47<br>4 REGIMES<br>DETECTED',cov3:'…CALM,<br>…BULLISH,<br>…NERVOUS,<br>…PANIC.',cov4:'SIGNAL // EXPERIENCE',
+ copy:'Copy',tfoot:'Tester code to enter when signing up on'
+};
+/* Avis de l'avatar : une phrase, une émotion */
+const SAY={
+ fr:{books:[
+   "Un conte sombre et envoûtant qui m'a laissée émerveillée… et un peu frissonnante.",
+   "Un froid glaçant qui m'a tenue en haleine jusqu'à la toute dernière page.",
+   "Une angoisse sourde qui ne m'a pas lâchée de toute la nuit.",
+   "Un malaise délicieux : j'ai vraiment dormi avec la lumière allumée.",
+   "Troublant et glaçant, ce huis clos m'a laissée le cœur serré.",
+   "Une terreur viscérale mêlée d'un chagrin immense, tout simplement inoubliable.",
+   "Agacée puis bouleversée par Emma, j'ai refermé ce livre pleine de mélancolie.",
+   "Un récit apaisant qui m'a redonné l'envie de suivre mes rêves.",
+   "Une romance douce-amère qui m'a fait sourire autant que pleurer.",
+   "Des rebondissements si addictifs que je l'ai dévoré d'une seule traite."],
+  cds:[
+   "Impossible de rester immobile sur ce classique solaire !",
+   "Une mélancolie douce, parfaite pour les soirées pluvieuses.",
+   "Nostalgique et rêveur, ce titre me berce à chaque écoute.",
+   "Une ambiance feutrée qui m'apaise instantanément.",
+   "Cette ligne de basse me donne des frissons à chaque fois."],
+  hello:["Bonjour et bienvenue dans mon univers data ✨","Les onglets, en haut, mènent à mes projets et à mes passions.","Clique un peu partout : beaucoup d'éléments réagissent !"],
+  reader:"Je suis plongée dans un chapitre… choisis-moi un livre de la pile !",
+  plant:"Mes pothos survivent à tout, même à mes semaines de partiels 🌿",
+  neon1:"Des thrillers le soir, des classiques le dimanche : mon équilibre parfait.",
+  pizza:"La pizza, carburant officiel de mes nuits de code 🍕",
+  soda:"Une gorgée de soda et je repars pour un nouveau sprint !",
+  trout:"Ma truite d'automne, peinte un dimanche pluvieux : j'en suis plutôt fière.",
+  frames:"Des études de couleurs : je teste mes palettes avant de me lancer.",
+  artcode:"Pour moi, coder et peindre relèvent de la même créativité.",
+  painter:"Chut, je suis concentrée… mais merci de passer me voir !",
+  meow:["Miaou !","Mrrraou ?","Miaaou ♥"]},
+ en:{books:[
+   "A dark, spellbinding fairy tale that left me enchanted… and slightly shivering.",
+   "An icy chill that kept me on edge until the very last page.",
+   "A creeping dread that wouldn't let go of me all night long.",
+   "A delicious unease: I honestly slept with the light on.",
+   "Unsettling and chilling, this story left my heart tight.",
+   "Visceral terror mixed with immense grief, simply unforgettable.",
+   "Irritated, then deeply moved by Emma, I closed this book full of melancholy.",
+   "A soothing tale that rekindled my urge to follow my dreams.",
+   "A bittersweet romance that made me smile as much as cry.",
+   "Twists so addictive that I devoured it in one sitting."],
+  cds:[
+   "Impossible to sit still to this sunny classic!",
+   "Soft melancholy, perfect for rainy evenings.",
+   "Nostalgic and dreamy, this track soothes me every time.",
+   "A mellow vibe that calms me instantly.",
+   "That bassline gives me chills every single time."],
+  hello:["Hi, and welcome to my data universe ✨","The tabs at the top lead to my projects and passions.","Click around: lots of things react!"],
+  reader:"I'm deep in a chapter… pick a book from the stack for me!",
+  plant:"My pothos survive everything, even my exam weeks 🌿",
+  neon1:"Thrillers at night, classics on Sundays: my perfect balance.",
+  pizza:"Pizza, the official fuel of my late-night coding 🍕",
+  soda:"One sip of soda and I'm ready for another sprint!",
+  trout:"My autumn trout, painted on a rainy Sunday: I'm rather proud of it.",
+  frames:"Colour studies: I test my palettes before diving in.",
+  artcode:"To me, coding and painting come from the same creativity.",
+  painter:"Shh, I'm focused… but thanks for stopping by!",
+  meow:["Meow!","Mrrrow?","Meeow ♥"]}
+};
+const FR_CACHE=new Map();
+const RIB={fr:"PYTHON ◆ SQL ◆ POWER BI ◆ PANDAS ◆ RAG / LLM ◆ FASTAPI ◆ HMM ◆ REACT + TYPESCRIPT ◆ DOCKER ◆ GOOGLE CLOUD ◆ IA RESPONSABLE ◆ ",
+           en:"PYTHON ◆ SQL ◆ POWER BI ◆ PANDAS ◆ RAG / LLM ◆ FASTAPI ◆ HMM ◆ REACT + TYPESCRIPT ◆ DOCKER ◆ GOOGLE CLOUD ◆ RESPONSIBLE AI ◆ "};
+function applyLang(L){LANG=L;try{localStorage.setItem('lang',L)}catch(e){}
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{if(!FR_CACHE.has(el))FR_CACHE.set(el,el.innerHTML);
+    const v=L==='en'?I18N_EN[el.dataset.i18n]:FR_CACHE.get(el);if(v!=null)el.innerHTML=v});
+  document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)));
+  typeLine(TYPED[L]);
+  document.getElementById('ribbon').textContent=RIB[L].repeat(6);
+  document.querySelectorAll('.open-hint').forEach(e=>e.textContent=L==='en'?'OPEN ▸':'OUVRIR ▸');
+  if(cur<0)lcd.textContent=L==='en'?'INSERT A CD ▸':'INSÉRER UN CD ▸';else updateLink(CDS[cur]);
+  if(ov.classList.contains('on')&&openKey)renderBinder(openKey);
+}
+function copyCode(btn){try{navigator.clipboard&&navigator.clipboard.writeText('BRAIN-344CJJ')}catch(e){}btn.textContent=LANG==='en'?'Copied ✓':'Copié ✓';btn.classList.add('ok')}
+document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==LANG)applyLang(b.dataset.lang)}));
+
+/* ---------------- L'avatar donne son avis ---------------- */
+const sayB=document.createElement('div');sayB.className='say';sayB.setAttribute('role','status');sayB.setAttribute('aria-live','polite');document.body.appendChild(sayB);
+const buddy=document.createElement('div');buddy.className='buddy';buddy.setAttribute('aria-hidden','true');
+buddy.innerHTML='<svg viewBox="26 -4 108 124"><use href="#braidsBack" width="160" height="220"/><use href="#headOpen" width="160" height="220"/></svg>';
+document.body.appendChild(buddy);
+let sayT=null;
+function say(text,anchor){clearTimeout(sayT);sayB.textContent=text;sayB.classList.remove('show','buddy-mode');sayB.style.left=sayB.style.top='';
+  const r=anchor&&anchor.getBoundingClientRect();
+  if(r&&r.width&&r.bottom>60&&r.top<innerHeight-40){
+    const w=sayB.offsetWidth,cx=r.left+r.width/2,left=Math.min(innerWidth-w-10,Math.max(10,cx-w/2));
+    sayB.style.left=left+'px';sayB.style.top=Math.max(sayB.offsetHeight+70,r.top+6)+'px';
+    sayB.style.setProperty('--tx',Math.min(w-22,Math.max(22,cx-left))+'px');buddy.classList.remove('on')}
+  else{sayB.classList.add('buddy-mode');buddy.classList.add('on')}
+  void sayB.offsetWidth;sayB.classList.add('show');
+  sayT=setTimeout(()=>{sayB.classList.remove('show');buddy.classList.remove('on')},Math.max(3400,text.length*62))}
+const reader=document.getElementById('reader');
+function hop(el){if(!el)return;el.classList.remove('react');void el.getBoundingClientRect();el.classList.add('react')}
+document.addEventListener('click',e=>{
+  const bk=e.target.closest('.book');
+  if(bk){document.querySelectorAll('.book.picked').forEach(x=>x!==bk&&x.classList.remove('picked'));bk.classList.add('picked');
+    say(SAY[LANG].books[+bk.dataset.book],reader);hop(reader);return}
+  const bulb=e.target.closest('.fairy .bulb');
+  if(bulb){const cols=['#ffe27a','#ff86d0','#5ee8dc','#c3a6ff','#ffb36b','#a8ff7a'];bulb._c=((bulb._c||0)+1)%cols.length;bulb.style.setProperty('--bc',cols[bulb._c]);
+    bulb.classList.remove('pop');void bulb.offsetWidth;bulb.classList.add('pop');return}
+  const d=e.target.closest('[data-say]');if(!d)return;
+  let v=SAY[LANG][d.dataset.say];if(v==null)return;
+  if(Array.isArray(v)){d._i=((d._i??-1)+1)%v.length;v=v[d._i]}
+  const anchor=['reader','painter','hello'].includes(d.dataset.say)?d:d.closest('#lecture')?reader:d.closest('#studio')?painter:null;
+  say(v,anchor);hop(anchor===reader?reader:null)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book')){e.preventDefault();e.target.click()}});
+document.getElementById('interets').addEventListener('scroll',()=>{if(!sayB.classList.contains('buddy-mode'))sayB.classList.remove('show')},{passive:true});
+
+/* ---------------- Les chats suivent le curseur et miaulent ---------------- */
+const catsSvg=document.querySelector('svg.cats'),irises=[...catsSvg.querySelectorAll('.iris')];
+const CAT=[{x:252,y:180,head:[248,150],pitch:1},{x:127,y:315,head:[122,286],pitch:1.25}]; // [chat B (grand), chat A]
+function catPt(cx,cy){const m=catsSvg.getScreenCTM();if(!m)return null;const p=new DOMPoint(cx,cy).matrixTransform(m.inverse());return p}
+function lookAt(cx,cy){if(!document.getElementById('projets').classList.contains('active'))return;const p=catPt(cx,cy);if(!p)return;
+  CAT.forEach((c,i)=>{const dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160);
+    irises[i].style.transform=`translate(${(dx/d*3.8*k).toFixed(2)}px,${(dy/d*2.6*k).toFixed(2)}px)`})}
+addEventListener('pointermove',e=>lookAt(e.clientX,e.clientY),{passive:true});
+function meow(pitch){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime;
+  const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type='sawtooth';o2.type='triangle';f.type='bandpass';f.Q.value=3.2;
+  [[o,1],[o2,2.01]].forEach(([osc,m])=>{osc.frequency.setValueAtTime(430*pitch*m,t);osc.frequency.linearRampToValueAtTime(760*pitch*m,t+.16);osc.frequency.linearRampToValueAtTime(640*pitch*m,t+.34);osc.frequency.exponentialRampToValueAtTime(380*pitch*m,t+.62)});
+  f.frequency.setValueAtTime(800,t);f.frequency.linearRampToValueAtTime(2400,t+.18);f.frequency.exponentialRampToValueAtTime(700,t+.6);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.04);g.gain.linearRampToValueAtTime(.34,t+.32);g.gain.exponentialRampToValueAtTime(.001,t+.66);
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+.7);o2.stop(t+.7)}catch(e){}}
+catsSvg.addEventListener('pointerdown',e=>{const p=catPt(e.clientX,e.clientY);if(!p)return;
+  const dists=CAT.map(c=>Math.hypot(p.x-c.head[0],p.y-(c.head[1]+60)));const i=dists[0]<dists[1]?0:1;
+  if(Math.min(...dists)>190)return;const c=CAT[i];lookAt(e.clientX,e.clientY);meow(c.pitch);
+  irises[i].classList.remove('blink');void irises[i].getBoundingClientRect();irises[i].classList.add('blink');
+  const panel=document.querySelector('.cats-panel'),pr=panel.getBoundingClientRect(),m=catsSvg.getScreenCTM(),sp=new DOMPoint(c.head[0],c.head[1]-30).matrixTransform(m);
+  const b=document.createElement('span');b.className='meow';const arr=SAY[LANG].meow;b.textContent=arr[Math.random()*arr.length|0];
+  b.style.left=(sp.x-pr.left)+'px';b.style.top=(sp.y-pr.top)+'px';panel.appendChild(b);setTimeout(()=>b.remove(),1300);
+  for(let k=0;k<3;k++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(sp.x-pr.left+(Math.random()*60-30))+'px';h.style.top=(sp.y-pr.top+20)+'px';h.style.setProperty('--dx',(Math.random()*50-25)+'px');h.style.animationDelay=(k*.12)+'s';panel.appendChild(h);setTimeout(()=>h.remove(),1500)}});
+
+/* ---------------- Fluidité : inclinaison de la carte, parallaxe, navigation clavier et tactile ---------------- */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine){const card=document.querySelector('.idcard'),inner=document.querySelector('.idcard-in');
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    inner.style.transform=`perspective(900px) rotateY(${(x*12).toFixed(2)}deg) rotateX(${(-y*9).toFixed(2)}deg)`});
+  card.addEventListener('pointerleave',()=>inner.style.transform='');
+  const room=document.querySelector('.room');
+  addEventListener('pointermove',e=>{if(!document.getElementById('profil').classList.contains('active'))return;
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;room.style.translate=`${(-x*14).toFixed(1)}px ${(-y*9).toFixed(1)}px`},{passive:true})}
+const ORDER=['profil','projets','interets'],curTab=()=>ORDER.findIndex(id=>document.getElementById(id).classList.contains('active'));
+addEventListener('keydown',e=>{if(ov.classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'&&curTab()<2)go(ORDER[curTab()+1]);if(e.key==='ArrowLeft'&&curTab()>0)go(ORDER[curTab()-1])});
+let tx0=null,ty0=0;
+document.querySelector('main').addEventListener('touchstart',e=>{if(e.target.closest('.cds,.spread,.music-grid'))return tx0=null;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+document.querySelector('main').addEventListener('touchend',e=>{if(tx0==null||ov.classList.contains('on'))return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
+  if(Math.abs(dx)>80&&Math.abs(dy)<50){const k=curTab()+(dx<0?1:-1);if(k>=0&&k<3)go(ORDER[k])}},{passive:true});
+
+applyLang(LANG);
 </script>
 </body>
 </html>
