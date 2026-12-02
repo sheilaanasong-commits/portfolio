@@ -1,0 +1,7 @@
+Dépose ici les pochettes (jpg), nommées :
+  cd1.jpg  Upside Down — Diana Ross
+  cd2.jpg  Cigarettes Out the Window — TV Girl
+  cd3.jpg  It Almost Worked — TV Girl
+  cd4.jpg  Been Away — Brent Faiyaz
+  cd5.jpg  Do I Wanna Know? — Arctic Monkeys
+Elles apparaissent automatiquement sur les boîtiers et sur le CD dans le lecteur.

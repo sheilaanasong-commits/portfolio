@@ -1,0 +1,10 @@
+Par défaut, le lecteur charge automatiquement les pochettes officielles et les extraits officiels de 30 s via l'API publique Deezer (connexion internet requise).
+
+Pour remplacer un extrait par un fichier à toi, dépose ici un mp3 nommé :
+  cd1.mp3  Upside Down — Diana Ross
+  cd2.mp3  Cigarettes Out the Window — TV Girl
+  cd3.mp3  It Almost Worked — TV Girl
+  cd4.mp3  Been Away — Brent Faiyaz
+  cd5.mp3  Do I Wanna Know? — Arctic Monkeys
+Un fichier local est toujours prioritaire. Hors ligne, le lecteur joue un petit thème synthétisé.
+Le bouton « Écouter en entier » ouvre le morceau complet sur Deezer.
